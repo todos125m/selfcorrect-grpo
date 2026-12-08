@@ -1,0 +1,13 @@
+# Versions this code was developed and MEASURED with (Windows 11, RTX 4060 Laptop 8 GB, Python 3.14.0).
+# TRL internals used by the custom trainer (_generate_and_score_completions, rollout_func/env_mask, (B,T) advantages) are
+# version-specific: keep trl pinned.
+trl==1.16.0
+transformers==5.19.0      # trl 1.16.0 declares transformers>=4.56.2 (environment_factory, unused here, needs >=5.2.0)
+peft==0.21.2              # >=0.20 is required for the frozen "ref" adapter when continuing an SFT adapter in GRPO (TRL comment, grpo_trainer.py ~l.480)
+accelerate==1.15.0
+datasets==5.1.0
+torch==2.13.0+cu130       # pip install torch==2.13.0+cu130 --index-url https://download.pytorch.org/whl/cu130 --no-deps
+pytest==9.1.1
+truststore==0.10.5        # only if Python cannot verify HF's TLS certificate (uses the OS trust store; verification stays ON)
+# Sandbox: Docker Engine 29.8.2 (Docker Desktop, linux/amd64) and image mirror.gcr.io/library/python:3.11-slim (pin a digest for real runs)
+# NOT installed / NOT tested: bitsandbytes (QLoRA), vllm, flash-attn (so no packing / padding_free), liger-kernel
